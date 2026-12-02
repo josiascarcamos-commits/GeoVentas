@@ -20,7 +20,7 @@
         :root {
             --bg-primary: #000000;
             --gold-primary: #d4af37;
-            --gold-secondary: #f1c640;
+            --gold-secondary: #e5ba73;
             --glass-bg: rgba(0, 0, 0, 0.85);
             --glass-border: rgba(212, 175, 55, 0.2);
             --text-primary: #ffffff;
@@ -77,10 +77,10 @@
             width: 100%;
             backdrop-filter: blur(25px);
             -webkit-backdrop-filter: blur(25px);
-            background: rgba(0,0,0,0.4);
+            background: rgba(0,0,0,0.65);
             border-bottom: 1px solid rgba(212,175,55,0.15);
             z-index: 1000;
-            padding: 1.2rem 0;
+            padding: 1.15rem 0;
         }
 
         .nav-container {
@@ -92,17 +92,26 @@
             padding: 0 5%;
         }
 
+        /* Estilo geométrico limpio similar al del logo */
         .logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.2rem;
-            font-weight: 900;
-            background: linear-gradient(135deg, var(--gold-primary), var(--gold-secondary));
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(1.55rem, 2.2vw, 2rem);
+            font-weight: 600;
+            font-style: normal;
+            background: linear-gradient(120deg, #b88c28 0%, var(--gold-secondary) 50%, var(--gold-primary) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            letter-spacing: 0.05em;
-            text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+            letter-spacing: 0.02em;
             text-decoration: none;
+            display: inline-block;
+            filter: drop-shadow(0 2px 8px rgba(212, 175, 55, 0.2));
+            transition: transform 0.25s ease, filter 0.25s ease;
+        }
+
+        .logo:hover {
+            transform: translateY(-1px);
+            filter: drop-shadow(0 4px 14px rgba(229, 186, 115, 0.4));
         }
 
         .menu-icon {
@@ -174,14 +183,14 @@
             text-align: center;
             padding: 0 5%;
             margin-top: 80px;
-            animation: fadeInHero 1.2s cubic-bezier(0.215, 0.610, 0.355, 1) forwards;
+            animation: fadeInHero 1s cubic-bezier(0.215, 0.610, 0.355, 1) forwards;
         }
 
         .hero-logo {
             max-width: clamp(160px, 40vw, 260px);
             height: auto;
             margin-bottom: 1rem;
-            filter: drop-shadow(0 0 35px rgba(212, 175, 55, 0.4));
+            filter: drop-shadow(0 0 28px rgba(212, 175, 55, 0.35));
         }
 
         .hero p {
@@ -478,10 +487,9 @@
 
         .cart-trigger:hover { transform: scale(1.08); }
 
-        /* Animación de pulso/rebote al agregar al carro */
         @keyframes bounceCart {
             0% { transform: scale(1); }
-            30% { transform: scale(1.25); box-shadow: 0 0 50px rgba(241, 198, 64, 0.9); }
+            30% { transform: scale(1.25); box-shadow: 0 0 50px rgba(229, 186, 115, 0.9); }
             60% { transform: scale(0.95); }
             100% { transform: scale(1); }
         }
@@ -727,7 +735,6 @@
     </nav>
 
     <header class="hero" id="inicio">
-        <!-- Imagen principal optimizada con carga inmediata (eager) -->
         <img src="IMG_20260513_074612_172 (1).png" alt="GeoVentas Logo Oficial" class="hero-logo" loading="eager" decoding="async">
         <p>Hualpén • Concepción</p>
     </header>
@@ -934,7 +941,6 @@
         </div>
 
         <div>
-            <!-- Selector de Punto de Entrega Detallado -->
             <div class="delivery-options">
                 <label for="selectPuntoEntrega">📍 Selecciona tu punto de entrega:</label>
                 <select id="selectPuntoEntrega">
@@ -953,7 +959,6 @@
                 </p>
             </div>
 
-            <!-- Totales Automatizados -->
             <div class="cart-totals">
                 <div class="cart-row total-row">
                     <span>Total A Pagar:</span>
@@ -977,7 +982,6 @@
     </footer>
 
     <script>
-        // CONFIGURACIÓN DEL CARRITO CON ANIMACIÓN DE COMPRA
         let carrito = [];
 
         function toggleCart() {
@@ -988,11 +992,10 @@
             carrito.push({ nombre, precio, id });
             actualizarCarrito();
 
-            // Activar animación en el botón flotante del carrito
             const cartTrigger = document.getElementById('cartTrigger');
             if(cartTrigger) {
                 cartTrigger.classList.remove('cart-animate');
-                void cartTrigger.offsetWidth; // Truco para reiniciar la animación CSS
+                void cartTrigger.offsetWidth;
                 cartTrigger.classList.add('cart-animate');
             }
         }
@@ -1100,7 +1103,6 @@
             });
         }
 
-        // CONTROL DE VALORACIÓN DESBLOQUEABLE
         function actualizarEstadoEstrellas() {
             let comprados = JSON.parse(localStorage.getItem('productosComprados') || '[]');
             let calificaciones = JSON.parse(localStorage.getItem('calificacionesProductos') || '{}');
@@ -1157,7 +1159,6 @@
             });
         }
 
-        // SINCRONIZACIÓN DE STOCK GOOGLE SHEETS
         const URL_SHEETS = "https://docs.google.com/spreadsheets/d/1dSfV5WCRk2UqwXGoRy5afG3wsrcZUSSlfBKB_k8XP60/export?format=csv";
 
         async function sincronizarStock() {
@@ -1223,7 +1224,6 @@
             actualizarEstadoEstrellas();
         });
 
-        // Menú Desplegable Móvil
         const menuBtn = document.getElementById('mobile-menu');
         const navList = document.getElementById('nav-list');
 
@@ -1233,7 +1233,6 @@
             });
         }
 
-        // Animación de Cursores Dorados
         const cursor = document.getElementById('cursor');
         const cursorFollower = document.getElementById('cursorFollower');
         let mouseX = 0, mouseY = 0, followerX = 0, followerY = 0;
@@ -1263,4 +1262,3 @@
 
 </body>
 </html>
-
