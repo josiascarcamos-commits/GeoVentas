@@ -16,18 +16,18 @@
     <link rel="shortcut icon" href="IMG_20260513_074612_172 (1).png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;0,900;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
         :root {
             --bg-primary: #000000;
             --gold-primary: #d4af37;
-            --gold-secondary: #f1c640;
+            --gold-secondary: #e5ba73;
             --glass-bg: rgba(255, 255, 255, 0.035);
-            --glass-border: rgba(212, 175, 55, 0.15);
+            --glass-border: rgba(212, 175, 55, 0.16);
             --text-primary: #ffffff;
-            --text-secondary: rgba(255, 255, 255, 0.85);
+            --text-secondary: rgba(255, 255, 255, 0.86);
             --shadow-gold: 0 10px 35px rgba(212, 175, 55, 0.35);
         }
 
@@ -64,7 +64,7 @@
             justify-content: center;
             align-items: center;
             z-index: 10000;
-            transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.6s ease;
+            transition: opacity 0.45s ease, visibility 0.45s ease;
         }
 
         .welcome-screen.hidden {
@@ -75,29 +75,29 @@
 
         .enter-btn {
             background: transparent;
-            color: var(--gold-primary);
-            border: 2px solid rgba(212,175,55,0.4);
-            padding: 1.2rem 4.5rem;
+            color: var(--gold-secondary);
+            border: 1.5px solid rgba(212, 175, 55, 0.55);
+            padding: 1.15rem 4.2rem;
             border-radius: 50px;
             font-family: 'Playfair Display', serif;
             font-weight: 700;
-            font-size: 1.2rem;
-            letter-spacing: 0.15em;
+            font-size: 1.15rem;
+            letter-spacing: 0.16em;
             cursor: none;
             text-transform: uppercase;
-            box-shadow: 0 0 25px rgba(212, 175, 55, 0.15);
-            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 0 24px rgba(212, 175, 55, 0.18);
+            transition: all 0.3s ease;
         }
 
         .enter-btn:hover {
             background: linear-gradient(135deg, var(--gold-primary), var(--gold-secondary));
             color: #000000;
             border-color: transparent;
-            transform: scale(1.05);
-            box-shadow: 0 0 45px rgba(212, 175, 55, 0.6);
+            transform: scale(1.04);
+            box-shadow: 0 0 38px rgba(212, 175, 55, 0.55);
         }
 
-        /* --- ANIMACIÓN INTRO INTENSA --- */
+        /* --- ANIMACIÓN INTRO RÁPIDA Y FLUIDA (SIN BLUR PESADO) --- */
         .netflix-intro {
             position: fixed;
             top: 0;
@@ -111,13 +111,13 @@
             z-index: 9999;
             opacity: 0;
             visibility: hidden;
-            pointer-events: none; 
+            pointer-events: none;
         }
 
         .netflix-intro.active {
             opacity: 1;
             visibility: visible;
-            animation: fadeOutContainer 0.6s cubic-bezier(0.25, 1, 0.5, 1) 3.3s forwards;
+            animation: fadeOutContainer 0.4s ease 1.45s forwards;
         }
 
         .netflix-container {
@@ -128,7 +128,7 @@
         }
 
         .netflix-intro.active .netflix-logo-wrapper {
-            animation: ultraFluidIntro 3.2s cubic-bezier(0.215, 0.610, 0.355, 1) forwards;
+            animation: crispShineIntro 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
         .netflix-logo-wrapper {
@@ -136,37 +136,31 @@
             flex-direction: column;
             align-items: center;
             opacity: 0;
-            will-change: transform, opacity, filter;
+            will-change: transform, opacity;
         }
 
         .netflix-img {
-            max-width: clamp(200px, 50vw, 320px);
+            max-width: clamp(190px, 46vw, 300px);
             height: auto;
-            filter: drop-shadow(0 0 35px rgba(212, 175, 55, 0.4));
+            filter: drop-shadow(0 0 22px rgba(229, 186, 115, 0.45));
         }
 
-        @keyframes ultraFluidIntro {
+        @keyframes crispShineIntro {
             0% {
                 opacity: 0;
-                transform: scale(0.85);
-                filter: brightness(0.5) blur(4px);
+                transform: scale(0.92);
             }
-            15% {
+            25% {
                 opacity: 1;
-                filter: brightness(1.2) blur(0px);
-            }
-            30% {
                 transform: scale(1);
-                filter: brightness(1) drop-shadow(0 0 40px rgba(212, 175, 55, 0.5));
             }
             75% {
                 opacity: 1;
-                filter: brightness(1.1) drop-shadow(0 0 55px rgba(212, 175, 55, 0.7));
+                transform: scale(1.04);
             }
             100% {
                 opacity: 0;
-                transform: scale(1.25);
-                filter: brightness(1.5) blur(2px);
+                transform: scale(1.12);
             }
         }
 
@@ -204,17 +198,17 @@
             transform: translate(-50%, -50%);
         }
 
-        /* --- NAVBAR --- */
+        /* --- NAVBAR Y TIPOGRAFÍA GEOVENTAS --- */
         .navbar {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
-            padding: 1.2rem 0;
+            padding: 1.15rem 0;
             backdrop-filter: blur(25px);
             -webkit-backdrop-filter: blur(25px);
-            background: rgba(0,0,0,0.4);
-            border-bottom: 1px solid rgba(212,175,55,0.15);
+            background: rgba(0, 0, 0, 0.65);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.16);
             z-index: 1000;
         }
 
@@ -227,17 +221,26 @@
             padding: 0 5%;
         }
 
+        /* Letra GeoVentas estilizada y nítida */
         .logo {
             font-family: 'Playfair Display', serif;
-            font-size: 2.2rem;
-            font-weight: 900;
-            background: linear-gradient(135deg, var(--gold-primary), var(--gold-secondary));
+            font-size: clamp(1.75rem, 2.5vw, 2.3rem);
+            font-weight: 800;
+            font-style: italic;
+            background: linear-gradient(120deg, #b88c28 0%, var(--gold-secondary) 48%, #fff1c2 75%, var(--gold-primary) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            letter-spacing: 0.05em;
-            text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+            letter-spacing: 0.04em;
             text-decoration: none;
+            display: inline-block;
+            filter: drop-shadow(0 2px 10px rgba(212, 175, 55, 0.25));
+            transition: transform 0.25s ease, filter 0.25s ease;
+        }
+
+        .logo:hover {
+            transform: translateY(-1px);
+            filter: drop-shadow(0 4px 16px rgba(229, 186, 115, 0.45));
         }
 
         .nav-links {
@@ -253,7 +256,7 @@
             font-size: 0.95rem;
             position: relative;
             letter-spacing: 0.02em;
-            transition: all 0.4s ease;
+            transition: all 0.3s ease;
         }
 
         .nav-links a::after {
@@ -264,7 +267,7 @@
             width: 0;
             height: 2px;
             background: linear-gradient(135deg, var(--gold-primary), var(--gold-secondary));
-            transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            transition: width 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
             box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
         }
 
@@ -288,29 +291,29 @@
             height: 3px;
             background: linear-gradient(135deg, var(--gold-primary), var(--gold-secondary));
             border-radius: 2px;
-            transition: all 0.4s ease;
+            transition: all 0.35s ease;
             box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
         }
 
         /* Hero Section */
         .hero {
-            height: 100vh;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 0 5%;
+            padding: 6rem 5% 2rem;
             position: relative;
             z-index: 1;
             background: #000000;
         }
 
         .hero-logo-main {
-            max-width: clamp(280px, 65vw, 480px);
+            max-width: clamp(240px, 55vw, 420px);
             height: auto;
-            margin-bottom: 2.5rem;
-            filter: drop-shadow(0 0 45px rgba(212, 175, 55, 0.45));
+            margin-bottom: 2.2rem;
+            filter: drop-shadow(0 0 28px rgba(212, 175, 55, 0.35));
         }
 
         .hero-subtitle {
@@ -386,7 +389,7 @@
             border-radius: 28px;
             padding: 3.5rem 2rem;
             text-align: center;
-            transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
             position: relative;
             overflow: hidden;
             height: 100%;
@@ -400,23 +403,10 @@
             background: rgba(255, 255, 255, 0.045);
         }
 
-        .card-luxury::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -120%;
-            width: 120%;
-            height: 100%;
-            background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.1) 50%, rgba(212,175,55,0.15) 60%, transparent 100%);
-            transition: left 0.7s cubic-bezier(0.25, 1, 0.5, 1);
-            z-index: 2;
-        }
-
-        .card-luxury-link:hover .card-luxury::before { left: 120%; }
         .card-luxury-link:hover .card-luxury {
-            transform: translateY(-12px);
+            transform: translateY(-10px);
             border-color: rgba(212,175,55,0.7);
-            box-shadow: 0 30px 70px rgba(212, 175, 55, 0.25);
+            box-shadow: 0 25px 60px rgba(212, 175, 55, 0.22);
         }
 
         .product-image {
@@ -432,7 +422,7 @@
             color: #000000;
             font-weight: 900;
             box-shadow: 0 15px 35px rgba(212, 175, 55, 0.35);
-            transition: all 0.4s ease;
+            transition: transform 0.35s ease;
         }
 
         .product-image.silver-icon {
@@ -440,7 +430,7 @@
             box-shadow: 0 15px 35px rgba(255, 255, 255, 0.25);
         }
 
-        .card-luxury-link:hover .product-image { transform: scale(1.1) rotate(4deg); }
+        .card-luxury-link:hover .product-image { transform: scale(1.08) rotate(3deg); }
         
         .product-title {
             font-family: 'Playfair Display', serif;
@@ -469,14 +459,14 @@
             font-weight: 800;
             font-size: 0.9rem;
             letter-spacing: 0.05em;
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
             display: inline-block;
             text-transform: uppercase;
             box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
         }
 
         .card-luxury-link:hover .buy-btn {
-            transform: scale(1.05);
+            transform: scale(1.04);
             box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5);
         }
 
@@ -495,7 +485,7 @@
             padding: 2.5rem 1.8rem;
             text-align: center;
             backdrop-filter: blur(20px);
-            transition: all 0.4s ease;
+            transition: transform 0.35s ease, border-color 0.35s ease;
         }
 
         .info-card:hover {
@@ -532,7 +522,7 @@
             overflow: hidden;
             backdrop-filter: blur(15px);
             background: var(--glass-bg);
-            transition: all 0.4s ease;
+            transition: border-color 0.35s ease;
         }
 
         .faq-item:hover { border-color: rgba(212,175,55,0.4); }
@@ -568,7 +558,7 @@
         .faq-answer {
             max-height: 0;
             overflow: hidden;
-            transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            transition: all 0.4s ease;
             padding: 0 2.5rem;
             font-weight: 300;
             font-size: 1rem;
@@ -607,11 +597,11 @@
             font-size: 1.4rem;
             color: #000000;
             text-decoration: none;
-            transition: all 0.4s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
             box-shadow: var(--shadow-gold);
         }
 
-        .social-links a:hover { transform: translateY(-8px) scale(1.1); }
+        .social-links a:hover { transform: translateY(-6px) scale(1.08); }
         .copyright { font-weight: 300; opacity: 0.85; letter-spacing: 0.05em; font-size: 0.9rem; }
 
         /* BOTÓN FLOTANTE LINKTREE (CENTRO DE DIRECCIONES) */
@@ -631,11 +621,11 @@
             box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
             z-index: 999;
             text-decoration: none;
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
         .float-contact:hover {
-            transform: scale(1.15) rotate(10deg);
+            transform: scale(1.12) rotate(8deg);
             box-shadow: 0 15px 35px rgba(212, 175, 55, 0.6);
         }
 
@@ -672,7 +662,7 @@
             }
 
             section { padding: 80px 5%; }
-            .hero-logo-main { max-width: 290px; }
+            .hero-logo-main { max-width: 260px; }
             .products-grid { grid-template-columns: 1fr; gap: 2rem; }
             .content { padding: 2rem 1.5rem; }
             .float-contact { bottom: 20px; right: 20px; width: 52px; height: 52px; font-size: 1.5rem; }
@@ -690,7 +680,7 @@
     <div class="netflix-intro" id="netflixIntro">
         <div class="netflix-container">
             <div class="netflix-logo-wrapper">
-                <img src="IMG_20260513_074612_172 (1) (2).png" alt="GeoVentas Logo Intro" class="netflix-img">
+                <img src="IMG_20260513_074612_172 (1) (2).png" alt="GeoVentas Logo Intro" class="netflix-img" loading="eager" decoding="async">
             </div>
         </div>
     </div>
@@ -701,7 +691,6 @@
     <nav class="navbar">
         <div class="nav-container">
             <a href="index.html" class="logo">GeoVentas</a>
-            <!-- Menú simplificado y optimizado para móviles -->
             <ul class="nav-links" id="navLinks">
                 <li><a href="#inicio" class="active">Inicio</a></li>
                 <li><a href="productos.html">Tecnología</a></li>
@@ -719,7 +708,7 @@
     </nav>
 
     <header class="hero" id="inicio">
-        <img src="IMG_20260513_074612_172 (1).png" alt="GeoVentas Logo Principal" class="hero-logo-main">
+        <img src="IMG_20260513_074612_172 (1).png" alt="GeoVentas Logo Principal" class="hero-logo-main" loading="eager" decoding="async">
         <p class="hero-subtitle">Tecnología premium y joyas de Plata Ley 925 seleccionadas minuciosamente. Entregas coordinadas en puntos estratégicos en Hualpén y Concepción.</p>
     </header>
 
@@ -843,7 +832,7 @@
 
                 setTimeout(() => {
                     document.body.classList.remove('lock-scroll');
-                }, 3500);
+                }, 1550);
             });
         }
 
